@@ -1,0 +1,18 @@
+<XML version="1.0" encoding="UTF-8">
+<vehicle>
+	<licensePlate>123</licensePlate>
+	<typeVehicle>CARRO</typeVehicle>
+	<owner>andrea</owner>
+	<model>123</model>
+	<color>rijo</color>
+	<pricePerHour>1000.0</pricePerHour>
+</vehicle>
+<vehicle>
+	<licensePlate>456</licensePlate>
+	<typeVehicle>CARRO</typeVehicle>
+	<owner>omar</owner>
+	<model>456</model>
+	<color>azul</color>
+	<pricePerHour>0.0</pricePerHour>
+</vehicle>
+</XML>
