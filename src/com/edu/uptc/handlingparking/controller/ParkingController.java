@@ -93,7 +93,6 @@ public class ParkingController {
         return new ArrayList<>(vehicles);
     }
 
-
     public boolean parkVehicle(String plate, LocalDateTime entryTime) {
         if (getOccupied() >= maxCapacity) return false;
         Vehicle v = findVehicle(plate);

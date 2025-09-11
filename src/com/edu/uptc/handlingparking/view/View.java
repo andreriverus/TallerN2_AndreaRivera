@@ -24,17 +24,17 @@ public class View {
         int opcion;
         while (bandera) {
             System.out.println("\n--- MENU ---");
-            System.out.println("1. Registrar vehículo");
-            System.out.println("2. Eliminar vehículo");
-            System.out.println("3. Modificar vehículo");
-            System.out.println("4. Buscar vehículo por placa");
-            System.out.println("5. Registrar entrada de vehículo");
-            System.out.println("6. Registrar salida de vehículo");
-            System.out.println("7. Listar vehículos");
-            System.out.println("8. Listar registros de parqueo");
-            System.out.println("9. Reporte: vehículos ingresados en un día");
-            System.out.println("10. Reporte: total recaudado en un día");
-            System.out.println("0. Salir");
+            System.out.println("1 - Registrar vehículo");
+            System.out.println("2 - Eliminar vehículo");
+            System.out.println("3 - Modificar vehículo");
+            System.out.println("4 - Buscar vehículo por placa");
+            System.out.println("5 - Registrar entrada de vehículo");
+            System.out.println("6 - Registrar salida de vehículo");
+            System.out.println("7 - Listar vehículos");
+            System.out.println("8 - Listar registros de parqueo");
+            System.out.println("9 - Reporte: vehículos ingresados en un día");
+            System.out.println("10 - Reporte: total recaudado en un día");
+            System.out.println("0 - Salir");
             System.out.print("Opción: ");
             opcion = sc.nextInt(); sc.nextLine();
 
@@ -116,7 +116,7 @@ public class View {
         System.out.print("Placa: ");
         String placa = sc.nextLine();
         Vehicle v = controller.findVehicle(placa);
-        System.out.println(v != null ? v : "No encontrado.");
+        System.out.println(v != null ? v : "Vehículo no encontrado.");
     }
 
     private void registrarEntrada() {
