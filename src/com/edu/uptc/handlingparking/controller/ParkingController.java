@@ -43,13 +43,13 @@ public class ParkingController {
         this.maxCapacity = maxCapacity;
     }
 
-    // ==== LOGIN ====
+ 
     public boolean login(String username, String password) {
         return users.stream()
                 .anyMatch(u -> u.getUserName().equals(username) && u.getPassword().equals(password));
     }
 
-    // ==== VEHICLES CRUD ====
+ 
     public boolean addVehicle(Vehicle v) {
         if (findVehicle(v.getLicensePlate()) != null) return false;
         double price = getRateForType(v.getTypeVehicle());
@@ -93,9 +93,9 @@ public class ParkingController {
         return new ArrayList<>(vehicles);
     }
 
-    // ==== RECORDS (PARQUEO) ====
+
     public boolean parkVehicle(String plate, LocalDateTime entryTime) {
-        if (getOccupied() >= maxCapacity) return false; // sin cupo
+        if (getOccupied() >= maxCapacity) return false;
         Vehicle v = findVehicle(plate);
         if (v == null) return false;
         RecordParking r = new RecordParking(plate, entryTime, null, 0);
@@ -110,7 +110,7 @@ public class ParkingController {
             if (r.getLicensePlate().equals(plate) && r.getDepartureTime() == null) {
                 Duration d = Duration.between(r.getEntryTime(), departureTime);
                 long minutes = d.toMinutes();
-                long hours = (minutes + 59) / 60; // redondeo hacia arriba
+                long hours = (minutes + 59) / 60;
                 Vehicle v = findVehicle(plate);
                 double price = (v != null) ? v.getPricePerHour() : 0;
                 r.setDepartureTime(departureTime);
@@ -127,7 +127,7 @@ public class ParkingController {
         return new ArrayList<>(records);
     }
 
-    // ==== REPORTES ====
+
     public long vehiclesEnteredOnDay(LocalDate date) {
         return records.stream()
                 .filter(r -> r.getEntryTime().toLocalDate().equals(date))
@@ -141,7 +141,7 @@ public class ParkingController {
                 .sum();
     }
 
-    // ==== HELPERS ====
+
     public int getMaxCapacity() { return maxCapacity; }
 
     public long getOccupied() {
